@@ -1,7 +1,7 @@
 [project]
-name = "rctv.py"
+name = "rctv"
 version = "0.0.0" # Updated by github action
-description = ""
+description = "Quick CLI for displaying Recurse Center TV in fullscreen"
 readme = "README.md"
 license = "MIT"
 authors = [{name = "Frank Chiarulli Jr."}]
