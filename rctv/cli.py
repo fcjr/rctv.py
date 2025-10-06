@@ -21,20 +21,7 @@ class RCTVApp:
             response = requests.get(self.api_url)
             response.raise_for_status()
             data = response.json()
-
-            # Handle if response is a dict with apps array
-            if isinstance(data, dict):
-                self.apps = data.get('apps', [])
-            elif isinstance(data, list):
-                self.apps = data
-            else:
-                print(f"Unexpected response format: {type(data)}", file=sys.stderr)
-                return False
-
-            if not self.apps:
-                print("No apps returned from API", file=sys.stderr)
-                return False
-
+            self.apps = data['apps']
             print(f"Loaded {len(self.apps)} apps")
             return True
         except Exception as e:
