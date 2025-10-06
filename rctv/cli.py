@@ -31,6 +31,10 @@ class RCTVApp:
                 print(f"Unexpected response format: {type(data)}", file=sys.stderr)
                 return False
 
+            if not self.apps:
+                print("No apps returned from API", file=sys.stderr)
+                return False
+
             print(f"Loaded {len(self.apps)} apps")
             return True
         except Exception as e:
@@ -56,7 +60,7 @@ class RCTVApp:
 
             app = self.apps[self.current_index]
             url = app.get('url', '')
-            duration = app.get('duration', 10)
+            duration = app.get('on_screen_duration_seconds', 10)
 
             print(f"Showing: {url} for {duration}s")
 
